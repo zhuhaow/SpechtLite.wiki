@@ -50,8 +50,17 @@ adapter:
         delay: 300
       - id: direct
         delay: 0
+  # 不发起任何连接，而是在给定延迟后断开
+  - id: reject
+    type: reject
+    # 延迟非常重要，某些app可能会在连接失败后立刻无限重连。
+    delay: 300
 # 接下来定义规则，每一个连接请求都会按顺序一一进行匹配。
 rule:
+  # 基于给定的list文件中的正则表达式匹配域名信息（不包括IP）。
+  - type: list
+    file: ~/.SpechtLite/adlist
+    adapter: reject
   # 基于目标服务器的国家信息
   - type: country
     # ISO 国家代码
@@ -64,10 +73,6 @@ rule:
     # 当无法找到对应IP的地理位置信息时会返回“--”，这通常意味着这是一个内网IP。
     country: --
     match: true
-    adapter: direct
-  # 基于给定的list文件中的正则表达式匹配域名信息（不包括IP）。
-  - type: list
-    file: ~/.SpechtLite/directlist
     adapter: direct
   # 基于给定的list文件中的IP地址匹配DNS解析得到的IP地址。
   - type: iplist
