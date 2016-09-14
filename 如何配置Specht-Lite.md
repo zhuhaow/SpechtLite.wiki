@@ -1,5 +1,7 @@
 **本配置说明不保证一定是最新版本，我会尽量更新，但一切都以Readme中的为准**
 
+中国用户可以参考这里的（并不由我维护的）[模版](https://github.com/HoonHwang/SpechtLiteConf)。
+
 如果发现完全看不懂下面配置文件的格式的，先学习一下[Yaml的基本格式](http://www.ruanyifeng.com/blog/2016/07/yaml.html)，只需要掌握数组和字典即可。
 
 下面是一个简单的配置文件：
